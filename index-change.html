@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="src/assets/css/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>Hacktoberfest Portfolio Showcase</title>
+    <style>
+      /* Dark Mode Styles */
+      body.dark {
+        background-color: #121212;
+        color: #ffffff;
+        transition: background 0.3s ease;
+      }
+      #theme-toggle {
+        background-color: #007bff;
+        color: white;
+        border: none;
+        padding: 8px 14px;
+        border-radius: 6px;
+        cursor: pointer;
+        margin: 10px;
+      }
+      #theme-toggle:hover {
+        background-color: #0056b3;
+      }
+      #search {
+        padding: 8px;
+        width: 250px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        margin: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>🎉 Hacktoberfest Portfolio Showcase</h1>
+
+    <!-- Search and Theme Section -->
+    <div>
+      <input type="text" id="search" placeholder="🔍 Search contributors..." />
+      <button id="theme-toggle">🌙 Toggle Dark Mode</button>
+    </div>
+
+    <table class="styled-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Portfolio</th>
+          <th>GitHub</th>
+          <th>LinkedIn</th>
+        </tr>
+      </thead>
+      <tbody id="table-body"></tbody>
+    </table>
+
+    <script src="src/assets/js/contributors.js"></script>
+    <script>
+      // Dark Mode Logic
+      const toggleBtn = document.getElementById('theme-toggle');
+      const body = document.body;
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'dark') body.classList.add('dark');
+
+      toggleBtn.addEventListener('click', () => {
+        body.classList.toggle('dark');
+        localStorage.setItem('theme', body.classList.contains('dark') ? 'dark' : 'light');
+      });
+
+      // Search Filter Logic
+      const searchInput = document.getElementById('search');
+      searchInput.addEventListener('input', () => {
+        const query = searchInput.value.toLowerCase();
+        const rows = document.querySelectorAll('#table-body tr');
+        rows.forEach(row => {
+          const name = row.cells[0]?.innerText.toLowerCase() || '';
+          row.style.display = name.includes(query) ? '' : 'none';
+        });
+      });
+    </script>
+  </body>
+</html>
